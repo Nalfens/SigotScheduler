@@ -1,0 +1,25 @@
+name: SigotScheduler
+version: '${project.version}'
+main: fr.sigot.scheduler.SigotScheduler
+api-version: '1.21'
+description: Plugin de planification de commandes avancé pour Sigot
+author: Sigot
+prefix: SigotScheduler
+
+commands:
+  scheduler:
+    description: Commande principale du planificateur Sigot
+    usage: /scheduler <subcommand>
+    aliases: [sch, sigotsch]
+    permission: sigotscheduler.use
+
+permissions:
+  sigotscheduler.use:
+    description: Permet d'utiliser les commandes du planificateur
+    default: op
+  sigotscheduler.admin:
+    description: Accès complet à toutes les fonctionnalités
+    default: op
+  sigotscheduler.reload:
+    description: Recharger la configuration
+    default: op

@@ -1,0 +1,124 @@
+# ============================================
+# SigotScheduler - Configuration
+# Plugin de planification pour serveur Sigot
+# ============================================
+
+# Fuseau horaire du serveur (ex: Europe/Paris, UTC, America/New_York)
+timezone: "Europe/Paris"
+
+# Préfixe des messages dans le chat
+prefix: "&8[&6SigotScheduler&8] &r"
+
+# Activer les logs détaillés dans la console
+debug: false
+
+# ============================================
+# TÂCHES PLANIFIÉES
+# ============================================
+# Chaque tâche a les paramètres suivants :
+#
+# enabled: true/false
+# description: Description de la tâche
+# type: DELAY | FIXED_TIME | RECURRING
+#
+# -- Type DELAY (délai depuis le démarrage) --
+#   delay: <nombre> (en secondes)
+#
+# -- Type FIXED_TIME (heure fixe du jour) --
+#   time: "HH:mm" (ex: "17:30")
+#
+# -- Type RECURRING (planification récurrente) --
+#   time: "HH:mm"
+#   days: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+#
+# -- Commandes à exécuter --
+# commands:
+#   - command: "say Bonjour!" 
+#     server: "survival"          # Nom du serveur (pour info/log, doit matcher le serveur actuel)
+#     teleport_before: false      # Téléporter avant d'exécuter ?
+#     world: "world_nether"       # Monde cible (world, world_nether, world_the_end, etc.)
+#     x: 0.0
+#     y: 64.0
+#     z: 0.0
+#     as_player: ""               # Joueur qui exécute (vide = console)
+#     delay_after_previous: 0     # Délai en secondes après la commande précédente
+
+tasks:
+  # Exemple 1 : Délai de 60 secondes après démarrage
+  annonce_demarrage:
+    enabled: false
+    description: "Annonce de démarrage du serveur"
+    type: DELAY
+    delay: 60
+    commands:
+      - command: "broadcast &a Le serveur est prêt !"
+        server: "survival"
+        teleport_before: false
+        as_player: ""
+        delay_after_previous: 0
+
+  # Exemple 2 : Chaque mercredi et jeudi à 17h30
+  evenement_semaine:
+    enabled: false
+    description: "Événement hebdomadaire mercredi et jeudi"
+    type: RECURRING
+    time: "17:30"
+    days: [WEDNESDAY, THURSDAY]
+    commands:
+      - command: "broadcast &6L'événement commence !"
+        server: "survival"
+        teleport_before: false
+        as_player: ""
+        delay_after_previous: 0
+      - command: "say Bienvenue dans l'événement"
+        server: "survival"
+        teleport_before: true
+        world: "world_nether"
+        x: 100.0
+        y: 64.0
+        z: 200.0
+        as_player: ""
+        delay_after_previous: 5
+
+  # Exemple 3 : Heure fixe chaque jour
+  sauvegarde_quotidienne:
+    enabled: false
+    description: "Sauvegarde quotidienne à minuit"
+    type: FIXED_TIME
+    time: "00:00"
+    commands:
+      - command: "save-all"
+        server: "survival"
+        teleport_before: false
+        as_player: ""
+        delay_after_previous: 0
+
+  # Exemple 4 : Nettoyage du Nether ressource le vendredi
+  reset_nether_ressource:
+    enabled: false
+    description: "Nettoyage Nether Ressource chaque vendredi soir"
+    type: RECURRING
+    time: "20:00"
+    days: [FRIDAY]
+    commands:
+      - command: "broadcast &cLe Nether Ressource sera réinitialisé dans 5 minutes !"
+        server: "ressource"
+        teleport_before: false
+        as_player: ""
+        delay_after_previous: 0
+      - command: "broadcast &4Dernière chance de récupérer vos affaires !"
+        server: "ressource"
+        teleport_before: false
+        as_player: ""
+        delay_after_previous: 300
+
+# ============================================
+# SERVEURS CONNUS (pour référence)
+# ============================================
+known_servers:
+  - survival
+  - ressource
+  - nether
+  - end
+  - creative
+  - minijeux
